@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gifty Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;scroll-behavior:smooth}
+body{background:#0d0f14;color:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+nav{
+ position:fixed;
+ top:0;
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 40px;
+ background:rgba(13,15,20,.7);
+ backdrop-filter:blur(10px);
+ z-index:1000;
+}
+nav h3{font-weight:800}
+nav div a{margin-left:25px;color:#aaa;font-weight:500}
+nav div a:hover{color:#fff}
+
+header{
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background: radial-gradient(circle at 50% 30%, #1a2233 0%, #0d0f14 60%);
+}
+
+header h1{font-size:3.5rem;font-weight:800}
+header p{margin-top:15px;font-size:1.2rem;color:#aaa}
+
+section{padding:100px 20px;max-width:1100px;margin:auto}
+h2{font-size:2rem;margin-bottom:40px;text-align:center}
+.about{color:#bbb;text-align:center;max-width:700px;margin:auto}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+
+.card{
+ background:#151922;
+ border-radius:18px;
+ overflow:hidden;
+ transform:translateY(40px);
+ opacity:0;
+ transition:.6s ease;
+}
+
+.card.show{transform:translateY(0);opacity:1}
+.card:hover{transform:translateY(-10px) scale(1.02)}
+
+.card img{width:100%;height:170px;object-fit:cover}
+.card-content{padding:18px}
+.card-content h3{margin-bottom:8px}
+
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;text-align:center}
+
+.stat{
+ background:#151922;
+ padding:25px 35px;
+ border-radius:16px;
+ transform:translateY(40px);
+ opacity:0;
+ transition:.6s ease;
+}
+
+.stat.show{transform:translateY(0);opacity:1}
+.stat h3{font-size:2rem;font-weight:800}
+.stat p{color:#aaa}
+
+.contact{text-align:center}
+.contact a{display:inline-block;margin:10px;padding:12px 22px;border-radius:12px;background:#1f2633;transition:.3s}
+.contact a:hover{background:#2c3547}
+
+footer{text-align:center;padding:40px 20px;color:#666;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<nav>
+<h3>Gifty</h3>
+<div>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#stats">Stats</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<header>
+<h1>Gifty</h1>
+<p>Roblox Developer • 5 Years Experience • 1.4M+ Combined Visits</p>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<p class="about">
+I am a Roblox developer with 5 years of experience creating immersive gameplay systems and polished experiences. My work has reached over 1.4 million total visits across multiple projects. I focus on performance, clean architecture, and engaging player experiences.
+</p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+
+<div class="card">
+<img src="hero-banner.jpg" alt="Hero Of The Grand Soul">
+<div class="card-content">
+<h3>Hero Of The Grand Soul</h3>
+<p>Status: Live</p>
+<p>Total Visits: <span id="heroVisits">Loading...</span></p>
+<p><a href="https://www.roblox.com/games/5131623903/Hero-of-The-Grand-Soul-v1-6" target="_blank">View on Roblox</a></p>
+</div>
+</div>
+
+<div class="card">
+<img src="reporter-banner.jpg" alt="Reporter II">
+<div class="card-content">
+<h3>Reporter II – Snap Back To Reality</h3>
+<p>Status: In Development (Private)</p>
+<p><a href="#">Private Experience</a></p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="stats">
+<h2>Stats</h2>
+<div class="stats">
+
+<div class="stat">
+<h3>1.4M+</h3>
+<p>Total Combined Visits</p>
+</div>
+
+<div class="stat">
+<h3>5</h3>
+<p>Years Experience</p>
+</div>
+
+<div class="stat">
+<h3>2</h3>
+<p>Major Projects</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<a href="#">Discord</a>
+<a href="#">Talent Hub</a>
+<a href="#">Email</a>
+</section>
+
+<footer>© 2026 Gifty — All Rights Reserved</footer>
+
+<script>
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")})
+},{threshold:.15});
+
+document.querySelectorAll(".card,.stat").forEach(el=>observer.observe(el));
+
+// Fetch live Roblox visits
+async function loadVisits() {
+  try {
+    const res = await fetch('/api/visits');
+    const data = await res.json();
+
+    if (data.visits) {
+      document.getElementById('heroVisits').textContent =
+        Number(data.visits).toLocaleString();
+    } else {
+      document.getElementById('heroVisits').textContent = "Unavailable";
+    }
+  } catch (err) {
+    document.getElementById('heroVisits').textContent = "Unavailable";
+  }
+}
+
+loadVisits();
+</script>
+
+</body>
+</html>
